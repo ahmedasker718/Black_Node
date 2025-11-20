@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  backend:
+    volumes:
+      - ./backend:/app:delegated
+    command: uvicorn backend.app:app --host 0.0.0.0 --port 8000 --reload
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      REDIS_HOST: redis
+      NEO4J_HOST: neo4j
+      POSTGRES_HOST: postgres
+      PYTHONUNBUFFERED: 1

@@ -1,0 +1,48 @@
+name: E2E Tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      docker:
+        image: docker:24.0.5-dind
+        privileged: true
+        options: >-
+          --dns 8.8.8.8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+      - name: Install Docker Compose
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y docker-compose
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+      - name: Start full stack with Docker Compose
+        run: |
+          docker compose up -d
+      - name: Wait for services to be healthy
+        run: |
+          timeout=60
+          while ! nc -z localhost 5672; do sleep 1; timeout=$((timeout-1)); if [ $timeout -le 0 ]; then echo "RabbitMQ not up"; exit 1; fi; done
+          timeout=60
+          while ! nc -z localhost 8000; do sleep 1; timeout=$((timeout-1)); if [ $timeout -le 0 ]; then echo "Backend not up"; exit 1; fi; done
+      - name: Run E2E tests
+        run: |
+          pytest -m e2e backend/tests
+      - name: Teardown
+        if: always()
+        run: |
+          docker compose down

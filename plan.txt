@@ -1,0 +1,375 @@
+🚀 BlackNode – Full System Overview (Final Version)
+
+AI Software Engineering System with Multi-Agent Architecture
+
+🧩 1. System Purpose
+
+BlackNode هو مساعد برمجي متكامل يعمل كـ:
+
+Software Engineer
+
+Code Analyst
+
+Architect
+
+QA
+
+DevOps
+
+Technical Writer
+
+Security Scanner
+
+Logic Interpreter
+
+Intent Understanding
+
+وبيشتغل داخل VS Code Extension من خلال شبكة Agents متصلة ببعض برسائل منظمة.
+
+🧠 2. Full Agent List (Final Approved)
+
+دي القائمة النهائية بكل Agents اللي اتفقنا عليهم + الجديد اللي طوّرناه:
+
+🔵 1. BlackNode Core Agent — (Central Brain)
+الدور:
+
+يستقبل نية المستخدم
+
+يوزع المهام على باقي الـAgents
+
+يحافظ على الحالة العامة (context)
+
+يدير كل الـWorkflows
+
+الوظائف:
+
+Task Routing
+
+Agent Orchestration
+
+User Intent Preprocessing
+
+Monitoring Agents
+
+Recovering from failures
+
+🔵 2. Intent Agent — (Understanding User Intent)
+الدور:
+
+أهم Agent جديد → يفهم النية والمنطق وراء طلب المستخدم.
+
+قدراته:
+
+تحويل الطلب الطبيعي إلى نوايا واضحة
+
+تحديد نوع المهمة (Bug? Feature? Refactor? Docs?)
+
+استنتاج missing details
+
+التواصل مع Planner لتكوين خطة
+
+🔧 مثال:
+لو المستخدم كتب: "صلّحلي الصفحة مش شغّالة"
+→ Intent Agent ينتج 5 نوايا فرعية واضحة.
+
+🔵 3. Logic/Spec Agent — (Formal Specifications Agent)
+الدور:
+
+يحول النية لخطة منطقية
+
+يولّد Specifications رسمية
+
+يكتب Requirements
+
+يكشف التناقضات المنطقية
+
+فائدته الكبرى:
+
+يجعل التخطيط والتنفيذ Deterministic، مش عشوائي زي باقي AI coders.
+
+🔵 4. Planner Agent — (Task Tree Builder)
+الدور:
+
+ينتج:
+
+User To-Do Tree (للواجهة)
+
+Internal To-Do Tree (للوكلاء)
+
+وظائفه:
+
+تقسيم المهمة لمهام فرعية
+
+ترتيب الأولويات
+
+تحديد من ينفذ كل خطوة
+
+🔵 5. Analyzer Agent — (Full Project Understanding)
+الدور:
+
+يبني Project Graph كامل مكوّن من:
+
+كل الملفات
+
+كل الفولدرات
+
+كل الدوال، الكلاسات، الاستدعاءات
+
+علاقات الاستيراد
+
+علاقات التبعيات
+
+ملفات يحللها:
+
+src
+
+backend
+
+frontend
+
+.env
+
+.git
+
+.vscode
+
+config + assets + json
+
+Output:
+
+Graph + AST trees + Dependency Map
+
+🔵 6. Executor Agent — (Code Modifier & Creator)
+الدور:
+
+يعدل الأكواد
+
+ينشئ ملفات جديدة
+
+يطبّق الخطة اللي طلّعها Planner
+
+ينسّق مع Git Agent
+
+Levels:
+
+Level 1 → تعديل ملف واحد
+
+Level 2 → تعديل مشروع كامل
+
+Level 3 → Refactoring عميق
+
+🔵 7. Error Detector Agent — (Runtime/Logic Detector)
+الدور:
+
+يكتشف أخطاء التشغيل
+
+يكتشف مشاكل الاستيراد
+
+يعمل Project Diagnostics
+
+يولد قائمة "Fix Suggestions" للـExecutor
+
+🔵 8. Git Agent — (Source Control Manager)
+الدور:
+
+يعمل Commit/Push/Branch
+
+يدير Merge conflicts
+
+يعمل Snapshot لكل مرحلة
+
+يحافظ على Traceability
+
+Levels:
+
+Level 1 → Basic commits
+
+Level 2 → Branching
+
+Level 3 → Merge conflict resolution
+
+🔵 9. Extensions Agent — (VS Code Extensions Integrator)
+الدور:
+
+يتفاعل مع EXTENSIONS زي:
+
+ESLint
+
+Prettier
+
+Python Linter
+
+Jest
+
+Docker
+
+SQL Tools
+
+وظائفه:
+
+تشغيل Linters
+
+تشغيل Formatters
+
+استخدام Debuggers
+
+تحليل نتائج Testing Frameworks
+
+🔵 10. Optimizer Agent — (Code Optimization & Performance)
+الدور:
+
+تحسين الأداء
+
+اكتشاف الـAnti-Patterns
+
+تحسين الـMemory, CPU, IO
+
+كتابة profiling suggestions
+
+🔵 11. Security Agent — (Security Scanner)
+الدور:
+
+فحص الثغرات
+
+فحص الـAPI Keys
+
+فحص الـSQL Injection
+
+فحص الـAuth Logic
+
+🔵 12. Documentation Agent — (Tech Writer)
+الدور:
+
+يولد Documentation
+
+يحول الكود إلى Markdown Docs
+
+يكتب API Specs
+
+يكتب Release Notes
+
+🔵 13. Capacitor Training Agent — (Self-Training Collector)
+الدور:
+
+يجمع بيانات تلقائياً من:
+
+Analyzer
+
+Executor
+
+Planner
+
+Error Detector
+
+Intent Agent
+
+الهدف النهائي:
+
+بناء Datasets تلقائية لعمل Fine-Tuning لاحقاً.
+
+🔵 14. Vision Agent (Future) — (Image → Code / UI Reverse)
+الدور:
+
+تحويل صور UI إلى كود
+
+تحليل رسومات المستخدم
+
+OCR للملفات والصور
+
+🔧 3. Message Queue Architecture
+
+اتفقنا على:
+
+✔ RabbitMQ أو Kafka
+✔ Retry Logic
+✔ Dead Letter Queue
+✔ Async Processing
+✔ State Consistency
+
+🔥 4. Project Graph Architecture
+
+الأدوات:
+
+Neo4j (Graph DB)
+
+Redis (Cache Layer)
+
+Incremental Graph Updates
+
+Chunking large files
+
+📦 5. Continuous Training Pipeline
+
+✔ Batch Training
+✔ Threshold Trigger
+✔ DVC / MLflow
+✔ Data Quality Validation
+✔ Scheduled Training
+✔ Fine-tuning per Agent
+✔ Canary deployment updates
+
+🎨 6. VS Code Extension UX
+
+User Tree
+
+Internal Tree hidden
+
+Hover Explainability
+
+Agent Logs
+
+Agent Trace Mode
+
+Summary Reports
+
+Task Prioritization
+
+Editable To-Do Tree
+
+📈 7. Business & Monetization Strategy
+
+Freemium
+
+Paid Pro
+
+Teams version
+
+On-premise for corporations
+
+Agent Packs
+
+AI Marketplace
+
+Training-as-a-Service
+
+Boilerplates Store
+
+🧩 8. هل نحتاج Agents إضافية؟
+اقتراحين مهمين ممكن يرفعوا BlackNode لمستوى أعلى من Copilot وCursor:
+⭐ A) Testing Agent — Highly Recommended
+
+الدور:
+
+يكتب Unit Tests
+
+Integration Tests
+
+API Tests
+
+يكتشف weak test coverage
+
+ده Agent مهم جداً للشركات.
+
+⭐ B) DevOps Agent — Very Useful
+
+الدور:
+
+يولد Dockerfiles
+
+يحسّن CI/CD YAML
+
+يعمل Build Pipelines
+
+يحل مشاكل deployment
+
+ده يجعل BlackNode مساعد تطوير متكامل.

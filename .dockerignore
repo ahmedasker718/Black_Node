@@ -1,0 +1,27 @@
+# Exclude Python virtual environments
+.venv
+**/.venv
+venv
+**/venv
+
+# Node modules
+node_modules
+**/node_modules
+
+# Git
+.git
+
+# Python cache
+__pycache__
+*.pyc
+
+# Editor/IDE
+.vscode
+.idea
+
+# Build artifacts
+dist
+build
+
+# Dockerfile copies
+Dockerfile

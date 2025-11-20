@@ -1,0 +1,25 @@
+# DVC Pipeline for BlackNode Model Training
+
+stages:
+  collect_data:
+    cmd: python scripts/export_capacitor_data.py data/capacitor_events.json
+    outs:
+      - data/capacitor_events.json
+  quality_check:
+    cmd: python scripts/validate_training_data.py data/capacitor_events.json data/cleaned_events.json
+    deps:
+      - data/capacitor_events.json
+    outs:
+      - data/cleaned_events.json
+  train_model:
+    cmd: python scripts/train_model.py data/cleaned_events.json models/blacknode_model.pt
+    deps:
+      - data/cleaned_events.json
+    outs:
+      - models/blacknode_model.pt
+  validate:
+    cmd: python scripts/validate_model.py models/blacknode_model.pt reports/validation_report.json
+    deps:
+      - models/blacknode_model.pt
+    outs:
+      - reports/validation_report.json

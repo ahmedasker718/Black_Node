@@ -1,0 +1,42 @@
+{
+  "files": [
+    "/workspaces/BlackNode/backend/blacknode-helper/src/extension.ts",
+    "/workspaces/BlackNode/backend/blacknode-helper/src/test/extension.test.ts"
+  ],
+  "symbols": {
+    "/workspaces/BlackNode/backend/blacknode-helper/src/extension.ts": {
+      "functions": [
+        "activate",
+        "deactivate"
+      ],
+      "classes": []
+    },
+    "/workspaces/BlackNode/backend/blacknode-helper/src/test/extension.test.ts": {
+      "functions": [],
+      "classes": []
+    }
+  },
+  "imports": {
+    "/workspaces/BlackNode/backend/blacknode-helper/src/extension.ts": [
+      "vscode"
+    ],
+    "/workspaces/BlackNode/backend/blacknode-helper/src/test/extension.test.ts": [
+      "assert",
+      "vscode"
+    ]
+  },
+  "edges": [
+    {
+      "from": "/workspaces/BlackNode/backend/blacknode-helper/src/extension.ts",
+      "to": "vscode"
+    },
+    {
+      "from": "/workspaces/BlackNode/backend/blacknode-helper/src/test/extension.test.ts",
+      "to": "assert"
+    },
+    {
+      "from": "/workspaces/BlackNode/backend/blacknode-helper/src/test/extension.test.ts",
+      "to": "vscode"
+    }
+  ]
+}

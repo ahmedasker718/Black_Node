@@ -1,0 +1,208 @@
+
+
+services:
+  # ==================== Core Infrastructure ====================
+  
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: blacknode-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-user}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-password}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - blacknode-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: blacknode-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - blacknode-net
+
+  neo4j:
+    image: neo4j:5-community
+    container_name: blacknode-neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: ${NEO4J_USER:-neo4j}/${NEO4J_PASS:-password}
+      NEO4J_dbms_memory_pagecache_size: 512M
+      NEO4J_dbms_memory_heap_max__size: 1G
+    volumes:
+      - neo4j_data:/data
+    restart: unless-stopped
+    networks:
+      - blacknode-net
+    
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: blacknode-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-blacknode}
+      POSTGRES_PASSWORD: ${POSTGRES_PASS:-blacknode}
+      POSTGRES_DB: ${POSTGRES_DB:-blacknode}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U blacknode"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - blacknode-net
+
+  # ==================== Application Services ====================
+
+  backend:
+    build:
+      context: .
+      dockerfile: ./backend/Dockerfile
+    container_name: blacknode-backend
+    ports:
+      - "8000:8000"
+    environment:
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USER: ${RABBITMQ_USER:-user}
+      RABBITMQ_PASS: ${RABBITMQ_PASS:-password}
+      REDIS_HOST: redis
+      NEO4J_HOST: neo4j
+      NEO4J_USER: ${NEO4J_USER:-neo4j}
+      NEO4J_PASS: ${NEO4J_PASS:-password}
+      NEO4J_URI: bolt://neo4j:7687
+      POSTGRES_HOST: postgres
+      POSTGRES_USER: ${POSTGRES_USER:-blacknode}
+      POSTGRES_PASS: ${POSTGRES_PASS:-blacknode}
+      POSTGRES_DB: ${POSTGRES_DB:-blacknode}
+      PYTHONUNBUFFERED: 1
+    depends_on:
+      - rabbitmq
+      - redis
+      - neo4j
+      - postgres
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - blacknode-net
+
+  blacknodehelper:
+    build:
+      context: backend/blacknode-helper
+      dockerfile: ./Dockerfile
+    container_name: blacknode-helper
+    environment:
+      NODE_ENV: production
+    ports:
+      - "3001:3000"
+    # Use image CMD (starts helper server)
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - blacknode-net
+
+  # ==================== Observability Stack ====================
+
+  loki:
+    image: grafana/loki:2.9.2
+    container_name: blacknode-loki
+    ports:
+      - "3100:3100"
+    volumes:
+      - loki_data:/loki
+    restart: unless-stopped
+    # Loki healthcheck removed to improve compatibility with base image
+    networks:
+      - blacknode-net
+
+  grafana:
+    image: grafana/grafana:10.2.3
+    container_name: blacknode-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASS:-admin}
+      GF_INSTALL_PLUGINS: grafana-clock-panel
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - loki
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    networks:
+      - blacknode-net
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.95.0
+    container_name: blacknode-otel
+    command:
+      - "--config=/etc/otel-collector-config.yaml"
+    volumes:
+      - ./otel-collector-config.yaml:/etc/otel-collector-config.yaml
+    ports:
+      - "4317:4317"  # OTLP gRPC
+      - "4318:4318"  # OTLP HTTP
+      - "8888:8888"  # Prometheus metrics
+      - "8889:8889"  # Prometheus exporter
+    depends_on:
+      - loki
+    restart: unless-stopped
+    networks:
+      - blacknode-net
+
+# ==================== Volumes ====================
+
+volumes:
+  rabbitmq_data:
+    driver: local
+  redis_data:
+    driver: local
+  neo4j_data:
+    driver: local
+  pg_data:
+    driver: local
+  loki_data:
+    driver: local
+  grafana_data:
+    driver: local
+
+# ==================== Networks ====================
+
+networks:
+  blacknode-net:
+    driver: bridge
+    name: blacknode-network

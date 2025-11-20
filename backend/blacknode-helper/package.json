@@ -1,0 +1,48 @@
+{
+  "name": "blacknode-helper",
+  "displayName": "blacknode-helper",
+  "description": "VS Code extension for BlackNode project tools and helpers",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "blacknode-helper.helloWorld",
+        "title": "Hello World"
+      },
+      {
+        "command": "blacknode-helper.explainabilityBubble",
+        "title": "Show Explainability Bubble"
+      },
+      {
+        "command": "blacknode-helper.openGraphInspector",
+        "title": "Open Graph Inspector"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "node out/test/runTest.js",
+    "test:e2e": "mocha --ui tdd --timeout 20000 --require ts-node/register src/test/suite/e2e/**/*.test.ts",
+    "start": "node server/index.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.106.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}

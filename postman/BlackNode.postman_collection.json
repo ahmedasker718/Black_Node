@@ -1,0 +1,211 @@
+{
+  "info": {
+    "name": "BlackNode Backend",
+    "_postman_id": "00000000-0000-0000-0000-000000000000",
+    "description": "Small Postman collection for BlackNode backend endpoints (GET /, POST /execute)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "host",
+      "value": "localhost",
+      "type": "string"
+    },
+    {
+      "key": "port",
+      "value": "8000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health: GET /",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://{{host}}:{{port}}/",
+          "protocol": "http",
+          "host": [
+            "{{host}}"
+          ],
+          "port": "{{port}}",
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Analyze Intent: POST /intent",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Create login API with JWT\",\n  \"context\": { \"language\": \"python\", \"complexity\": \"medium\" }\n}"
+        },
+        "url": {
+          "raw": "http://{{host}}:{{port}}/intent",
+          "protocol": "http",
+          "host": [
+            "{{host}}"
+          ],
+          "port": "{{port}}",
+          "path": [
+            "intent"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Execute Task (Full Pipeline): POST /execute",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"task_name\": \"Create login API\",\n  \"details\": { \"action\": \"analyze\", \"path\": \"/auth\", \"language\": \"python\" }\n}"
+        },
+        "url": {
+          "raw": "http://{{host}}:{{port}}/execute",
+          "protocol": "http",
+          "host": [
+            "{{host}}"
+          ],
+          "port": "{{port}}",
+          "path": [
+            "execute"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Generate Tests: POST /generate-tests",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"task_name\": \"Create login API\",\n  \"details\": {\"code_context\": {\"language\": \"python\"}}\n}"
+        },
+        "url": {
+          "raw": "http://{{host}}:{{port}}/generate-tests",
+          "protocol": "http",
+          "host": [
+            "{{host}}"
+          ],
+          "port": "{{port}}",
+          "path": [
+            "generate-tests"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Generate DevOps: POST /generate-devops",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"details\": {\"spec\": {}, \"code_context\": {}, \"services\": [], \"ci_platform\": \"github_actions\"}\n}"
+        },
+        "url": {
+          "raw": "http://{{host}}:{{port}}/generate-devops",
+          "protocol": "http",
+          "host": [
+            "{{host}}"
+          ],
+          "port": "{{port}}",
+          "path": [
+            "generate-devops"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Thinking Reason: POST /agents/thinking/reason",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"intent\": {},\n  \"spec\": {},\n  \"plan\": {},\n  \"graph\": {},\n  \"context\": {}\n}"
+        },
+        "url": {
+          "raw": "http://{{host}}:{{port}}/agents/thinking/reason",
+          "protocol": "http",
+          "host": [
+            "{{host}}"
+          ],
+          "port": "{{port}}",
+          "path": [
+            "agents",
+            "thinking",
+            "reason"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Planner: POST /planner",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"intent\": { \"suggested_next_steps\": [\"Add authentication strategy (JWT/session)\"] },\n  \"spec\": { \"title\": \"Create login API\" }\n}"
+        },
+        "url": {
+          "raw": "http://{{host}}:{{port}}/planner",
+          "protocol": "http",
+          "host": [
+            "{{host}}"
+          ],
+          "port": "{{port}}",
+          "path": [
+            "planner"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
