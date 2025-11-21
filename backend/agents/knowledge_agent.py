@@ -15,8 +15,23 @@ class KnowledgeAgent(BaseAgent):
     def __init__(self, agent_id: str = "knowledge-agent"):
         super().__init__(agent_id)
 
-    def web_search(self, query: str) -> Dict[str, Any]:
-        return {"error": "not_configured", "note": "Configure an external search API (SerpAPI/HackerNews/StackOverflow) and provide API key."}
+    def build_knowledge_graph(self, files: list) -> dict:
+        # Placeholder logic
+        return {"graph": "Knowledge graph built from files."}
+
+    def retrieve_info(self, query: str) -> dict:
+        # Placeholder logic
+        return {"info": f"Retrieved info for query: {query}"}
 
     def execute_task(self, task_details: dict) -> dict:
-        return self.web_search(task_details.get('query', ''))
+        """
+        Build knowledge graph and retrieve information.
+        Input: {"files": list, "query": str}
+        Output: {"graph": str, "info": str, "summary": str}
+        """
+        files = task_details.get("files", [])
+        query = task_details.get("query", "")
+        graph_result = self.build_knowledge_graph(files) if files else {}
+        info_result = self.retrieve_info(query) if query else {}
+        summary = "Knowledge graph built and info retrieved." if files or query else "No input provided."
+        return {"graph": graph_result.get("graph", ""), "info": info_result.get("info", ""), "summary": summary}

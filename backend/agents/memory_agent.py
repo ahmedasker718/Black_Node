@@ -46,18 +46,26 @@ class MemoryAgent(BaseAgent):
             logging.warning(f"MemoryAgent snapshot failed: {e}")
 
     # Project Memory utilities
-    def touch_file(self, session_id: str, path: str, diff_summary: str = ''):
-        with self._lock:
-            sess = self.state['sessions'].setdefault(session_id, {'touched_files': {}, 'events': []})
-            sess['touched_files'][path] = {'last_touched': time.time(), 'diff': diff_summary}
-            sess['events'].append({'type': 'file.touch', 'path': path, 'ts': time.time()})
-        self.snapshot()
-        return {'ok': True}
-
-    def record_error(self, session_id: str, path: str, error: str):
-        with self._lock:
-            sess = self.state['sessions'].setdefault(session_id, {'touched_files': {}, 'events': []})
-            sess['events'].append({'type': 'error', 'path': path, 'error': error, 'ts': time.time()})
+    def execute_task(self, task_details: dict) -> dict:
+        """
+        Cache results and retrieve previous analysis.
+        Input: {"session_id": str, "action": str, "path": str, "diff_summary": str}
+        Output: {"result": dict, "summary": str}
+        """
+        session_id = task_details.get("session_id", "default")
+        action = task_details.get("action", "touch_file")
+        path = task_details.get("path", "")
+        diff_summary = task_details.get("diff_summary", "")
+        if action == "touch_file" and path:
+            result = self.touch_file(session_id, path, diff_summary)
+            summary = f"File {path} touched and cached."
+        elif action == "record_error" and path:
+            result = self.record_error(session_id, path, diff_summary)
+            summary = f"Error recorded for {path}."
+        else:
+            result = {}
+            summary = "No valid action provided."
+        return {"result": result, "summary": summary}
         self.snapshot()
         return {'ok': True}
 
